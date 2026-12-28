@@ -52,6 +52,23 @@ const featureGroups = {
   ],
 };
 
+// Lays out the sections below the screen in small steps, instead of the whole page in one long task.
+const pageReady = (async () => {
+  const sections = document.querySelectorAll("main > section:not(.hero)");
+  // Opened with a link like /#contact: lay everything out now, so the page lands on the right spot.
+  const linked = window.location.hash && document.getElementById(window.location.hash.slice(1));
+  if (linked) {
+    sections.forEach((section) => section.classList.add("is-laid-out"));
+    linked.scrollIntoView({ behavior: "instant" });
+  }
+  if (document.readyState !== "complete") await new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
+  for (const section of sections) {
+    await new Promise((resolve) => setTimeout(resolve));
+    section.classList.add("is-laid-out");
+    section.getBoundingClientRect();
+  }
+})();
+
 const featureGrid = document.querySelector("#feature-grid");
 const featureTabs = [...document.querySelectorAll(".feature-tab")];
 
@@ -59,6 +76,7 @@ function renderFeatures(category) {
   const features = featureGroups[category];
   if (!featureGrid || !features) return;
 
+  featureGrid.classList.add("is-switched");
   featureGrid.innerHTML = features.map(([title, description, icon], index) => `
     <article class="feature-card">
       <span class="feature-symbol" aria-hidden="true"><svg class="icon"><use href="#i-${icon}"/></svg></span>
@@ -148,11 +166,156 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") setMenuOpen(false);
 });
 
-const demoForm = document.querySelector("#demo-form");
-const formStatus = document.querySelector("#form-status");
+// ---------- Demo request forms ----------
+// Paste the URL that receives demo requests here (CRM webhook, Formspree, your own API).
+// It gets a POST with: name, phone, email, company, team-size.
+const FORM_ENDPOINT = "";
+const THANK_YOU_PAGE = "thank-you.html";
+const POPUP_DELAY = 5000;
+const CALL_US = "call +91 8929406040 to book your demo.";
 
-demoForm?.addEventListener("submit", (event) => {
+const isLocalPreview = ["", "localhost", "127.0.0.1"].includes(window.location.hostname);
+const contactForm = document.querySelector("#demo-form");
+const popup = document.querySelector("#demo-popup");
+
+// The popup uses a copy of the contact form, with its own ids so the labels still match.
+if (contactForm && popup) {
+  const popupForm = contactForm.cloneNode(true);
+  popupForm.id = "popup-form";
+  popupForm.querySelectorAll("[id]").forEach((element) => { element.id = `popup-${element.id}`; });
+  popupForm.querySelectorAll("label").forEach((label) => { label.htmlFor = `popup-${label.htmlFor}`; });
+  popup.append(popupForm);
+}
+
+const hasInput = (form) => [...form.elements].some((field) => field.matches("input, select") && field.value);
+
+// ---------- Validation ----------
+// Accepts 98765 43210, 098765-43210 and +91 98765 43210. Returns the 10 digits.
+const mobileDigits = (value) => value.replace(/[\s().-]/g, "").replace(/^(?:\+91|0091|91(?=\d{10}$)|0(?=\d{10}$))/, "");
+
+// Each check returns an error message, or "" when the value is fine.
+const validators = {
+  name(value) {
+    if (!value) return "Enter your name.";
+    if (!/^[\p{L}\p{M}][\p{L}\p{M} .'’-]*$/u.test(value)) return "Use letters only in your name.";
+    if ((value.match(/\p{L}/gu) || []).length < 2) return "Enter your full name.";
+    return "";
+  },
+  phone(value) {
+    if (!value) return "Enter your phone number.";
+    const digits = mobileDigits(value);
+    if (/\D/.test(digits)) return "Use digits only in your phone number.";
+    if (digits.length !== 10) return "Enter a 10-digit mobile number.";
+    if (!/^[6-9]/.test(digits) || /^(\d)\1{9}$/.test(digits)) return "Enter a valid Indian mobile number.";
+    return "";
+  },
+  email(value) {
+    if (!value) return "Enter your work email.";
+    const valid = /^[a-z0-9_%+-]+(?:\.[a-z0-9_%+-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,24}$/i.test(value);
+    return valid ? "" : "Enter a valid email, like name@company.com.";
+  },
+  company(value) {
+    if (!value) return "Enter your company name.";
+    if (!/\p{L}/u.test(value) || (value.match(/[\p{L}\p{N}]/gu) || []).length < 2) return "Enter a valid company name.";
+    if (/[<>{}[\]\\^~|]/.test(value)) return "Remove special characters from the company name.";
+    return "";
+  },
+  "team-size": (value) => (value ? "" : "Select your team size."),
+};
+
+function validateField(field) {
+  const message = validators[field.name](field.value.trim().replace(/\s+/g, " "));
+  const error = document.getElementById(`${field.id}-error`);
+  error.textContent = message;
+  error.hidden = !message;
+  if (message) field.setAttribute("aria-invalid", "true");
+  else field.removeAttribute("aria-invalid");
+  return !message;
+}
+
+function setUpValidation(form) {
+  form.noValidate = true;
+  [...form.elements].filter((field) => validators[field.name]).forEach((field) => {
+    const error = document.createElement("p");
+    error.className = "field-error";
+    error.id = `${field.id}-error`;
+    error.hidden = true;
+    field.after(error);
+    field.setAttribute("aria-describedby", error.id);
+
+    // Check on leaving a filled field, then update as the visitor corrects it. Skipped when moving to
+    // a button, so an appearing message can't shift the button away from the click.
+    field.addEventListener("blur", (event) => {
+      if (field.value.trim() && !event.relatedTarget?.closest("button")) validateField(field);
+    });
+    field.addEventListener(field.matches("select") ? "change" : "input", () => {
+      if (field.hasAttribute("aria-invalid")) validateField(field);
+    });
+  });
+}
+
+async function submitDemoRequest(event) {
   event.preventDefault();
-  if (!formStatus) return;
-  formStatus.textContent = "Demo requests are not connected yet. Please call +91 8929406040 to book your demo.";
+  const form = event.currentTarget;
+  const status = form.querySelector(".form-status");
+  const button = form.querySelector("[type=submit]");
+  if (button.disabled) return;
+
+  status.textContent = "";
+  const invalid = [...form.elements].filter((field) => validators[field.name] && !validateField(field));
+  if (invalid.length) {
+    invalid[0].focus();
+    return;
+  }
+
+  if (!FORM_ENDPOINT) {
+    // Never thank a real visitor for a request that was not sent anywhere.
+    if (isLocalPreview) window.location.assign(THANK_YOU_PAGE);
+    else status.textContent = `Demo requests are not connected yet. Please ${CALL_US}`;
+    return;
+  }
+
+  button.disabled = true;
+  status.textContent = "Sending your request…";
+  try {
+    const response = await fetch(FORM_ENDPOINT, {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: new FormData(form),
+    });
+    if (!response.ok) throw new Error(`Form endpoint returned ${response.status}`);
+    form.reset();
+    status.textContent = "";
+    window.location.assign(THANK_YOU_PAGE);
+  } catch (error) {
+    console.error(error);
+    status.textContent = `We couldn’t send your request. Try again, or ${CALL_US}`;
+  } finally {
+    button.disabled = false;
+  }
+}
+
+document.querySelectorAll(".demo-form").forEach((form) => {
+  setUpValidation(form);
+  form.addEventListener("submit", submitDemoRequest);
 });
+
+if (popup) {
+  popup.querySelector(".popup-close").addEventListener("click", () => popup.close());
+
+  // Only the close icon closes the popup: clicks outside do nothing, and Escape is ignored.
+  popup.addEventListener("cancel", (event) => event.preventDefault());
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && popup.open) event.preventDefault();
+  });
+
+  const openPopup = () => {
+    // Don't interrupt someone who is already filling in the contact form.
+    if (contactForm.contains(document.activeElement) || hasInput(contactForm)) return;
+    setMenuOpen(false);
+    popup.showModal();
+  };
+  const startTimer = () => setTimeout(openPopup, POPUP_DELAY);
+  if (document.readyState === "complete") startTimer();
+  else window.addEventListener("load", startTimer, { once: true });
+}

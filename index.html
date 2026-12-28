@@ -22,6 +22,9 @@
     <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
+    <script src="assets/vendor/embla-carousel.umd.js" defer></script>
+    <script src="motion.js" defer></script>
+    <script src="scroll.js" defer></script>
   </head>
   <body>
     <!-- Icon sprite: Lucide (ISC licence), brand marks from Simple Icons (CC0) -->
@@ -108,7 +111,7 @@
                 <div><span>Site Visits</span><strong>312</strong></div>
                 <div><span>Bookings</span><strong>64</strong></div>
               </div>
-              <div class="chart" role="img" aria-label="Bar chart showing weekly lead growth">
+              <div class="chart" role="img" aria-label="Bar chart showing weekly lead growth: 34%, 54%, 42%, 75%, 60%, 93% and 81%">
                 <i style="--bar:34%"></i><i style="--bar:54%"></i><i style="--bar:42%"></i><i style="--bar:75%"></i><i style="--bar:60%"></i><i style="--bar:93%"></i><i style="--bar:81%"></i>
               </div>
               <ul class="lead-list" aria-label="Recent leads">
@@ -186,6 +189,7 @@
               <path class="map-road" d="M0 70h484M0 136h484M0 220h484M88 0v273M155 0v273M350 0v273"/>
               <path class="map-water" d="M0 196c44-8 70 10 92 34 14 16 18 30 20 43H0Z"/>
               <circle class="map-fence" cx="258" cy="136" r="80"/>
+              <circle class="map-radar" cx="258" cy="136" r="80"/><circle class="map-radar" cx="258" cy="136" r="80"/>
               <path class="map-route" d="M350 53v83H279"/>
               <g transform="translate(258 136)"><rect class="map-site" x="-17" y="-17" width="34" height="34" rx="10"/><use class="icon" href="#i-building-2" x="-9" y="-9" width="18" height="18"/></g>
               <g transform="translate(258 56)"><rect class="map-label" x="-37" y="-12" width="74" height="24" rx="12"/><text class="map-label-text" y="4">Geo-fence</text></g>
@@ -208,8 +212,8 @@
             </svg>
             <ul class="checkin-list">
               <li><img class="person-photo is-rahul" src="assets/team/rahul.webp" width="29" height="29" alt="" loading="lazy" /><span>Rahul · Check-in</span><b class="checkin-success">Inside geo-fence<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8 3 3 7-7" /></svg></b></li>
-              <li><img class="person-photo is-priya" src="assets/team/priya.webp" width="29" height="29" alt="" loading="lazy" /><span>Priya · Site visit</span><b>Live</b></li>
-              <li><img class="person-photo is-neha" src="assets/team/neha.webp" width="29" height="29" alt="" loading="lazy" /><span>Neha · Site visit</span><b class="is-moving">On the way</b></li>
+              <li><img class="person-photo is-priya" src="assets/team/priya.webp" width="29" height="29" alt="" loading="lazy" /><span>Priya · Site visit</span><b class="is-live-now">Live</b></li>
+              <li><img class="person-photo is-neha" src="assets/team/neha.webp" width="29" height="29" alt="" loading="lazy" /><span>Neha · Site visit</span><b class="is-moving" data-live-status>On the way</b></li>
               <li><img class="person-photo is-amit" src="assets/team/amit.webp" width="29" height="29" alt="" loading="lazy" /><span>Amit · Check-out</span><b class="is-done">6:42 PM</b></li>
             </ul>
           </div>
@@ -308,13 +312,30 @@
             <p>See how real estate teams use IQ Setters to capture more leads, follow up faster and close more deals.</p>
           </div>
           <div class="story-feature">
-            <blockquote class="featured-quote"><span class="quote-mark" aria-hidden="true">“</span><p>“Before IQ Setters, our leads were scattered across sheets and WhatsApp groups. Now every enquiry lands in one place and reaches the right sales executive within seconds. Follow-ups are faster and nothing slips through.”</p><footer><img class="person-avatar" src="assets/customers/rohit.svg" width="44" height="44" alt="" loading="lazy" /><span><strong>Rohit M.</strong><small>Sales Head, Real Estate Developer</small></span></footer></blockquote>
+            <blockquote class="featured-quote"><span class="quote-mark" aria-hidden="true">“</span><div class="quote-slide is-active"><p>“Before IQ Setters, our leads were scattered across sheets and WhatsApp groups. Now every enquiry lands in one place and reaches the right sales executive within seconds. Follow-ups are faster and nothing slips through.”</p><footer><img class="person-avatar" src="assets/customers/rohit.svg" width="44" height="44" alt="" loading="lazy" /><span><strong>Rohit M.</strong><small>Sales Head, Real Estate Developer</small></span></footer></div></blockquote>
             <div class="result-list"><div><strong>65%</strong><span>Faster lead response time</span></div><div><strong>40%</strong><span>More site visits scheduled</span></div><div><strong>3×</strong><span>Better follow-up consistency</span></div></div>
           </div>
-          <div class="testimonial-grid">
-            <article class="testimonial"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></div><p>“Round robin and project-wise distribution ended the daily arguments over who gets which lead. Idle leads move to the next active user on their own.”</p><footer><img class="person-avatar" src="assets/customers/anita.svg" width="44" height="44" alt="" loading="lazy" /><span><strong>Anita S.</strong><small>Regional Sales Manager, Developer</small></span></footer><span class="testimonial-tag"><svg class="icon" aria-hidden="true"><use href="#i-workflow"/></svg> Auto Distribution</span></article>
-            <article class="testimonial"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></div><p>“With live tracking and geo fencing, I know exactly where my site visit team is. Check-ins and attendance are accurate, with no more guesswork.”</p><footer><img class="person-avatar" src="assets/customers/vikram.svg" width="44" height="44" alt="" loading="lazy" /><span><strong>Vikram K.</strong><small>Founder, Real Estate Brokerage</small></span></footer><span class="testimonial-tag"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg> Live Tracking</span></article>
-            <article class="testimonial"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></div><p>“Call recordings, lead scoring and live reports show us which agents and campaigns actually deliver. Our Facebook and Google Ads conversion data now feeds back properly.”</p><footer><img class="person-avatar" src="assets/customers/neha-t.svg" width="44" height="44" alt="" loading="lazy" /><span><strong>Neha T.</strong><small>Marketing Head, Channel Partner</small></span></footer><span class="testimonial-tag"><svg class="icon" aria-hidden="true"><use href="#i-bot"/></svg> AI Reporting</span></article>
+          <div class="testimonial-carousel" role="region" aria-roledescription="carousel" aria-label="Customer testimonials">
+            <div class="testimonial-viewport">
+              <div class="testimonial-grid">
+                <!-- The red card shows the active testimonial; this row shows the ones after it. -->
+                <article class="testimonial is-first"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></div><p>“Before IQ Setters, our leads were scattered across sheets and WhatsApp groups. Now every enquiry lands in one place and reaches the right sales executive within seconds. Follow-ups are faster and nothing slips through.”</p><footer><img class="person-avatar" src="assets/customers/rohit.svg" width="44" height="44" alt="" loading="lazy" /><span><strong>Rohit M.</strong><small>Sales Head, Real Estate Developer</small></span></footer><span class="testimonial-tag"><svg class="icon" aria-hidden="true"><use href="#i-git-merge"/></svg> One Pipeline</span></article>
+                <article class="testimonial"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></div><p>“Round robin and project-wise distribution ended the daily arguments over who gets which lead. Idle leads move to the next active user on their own.”</p><footer><img class="person-avatar" src="assets/customers/anita.svg" width="44" height="44" alt="" loading="lazy" /><span><strong>Anita S.</strong><small>Regional Sales Manager, Developer</small></span></footer><span class="testimonial-tag"><svg class="icon" aria-hidden="true"><use href="#i-workflow"/></svg> Auto Distribution</span></article>
+                <article class="testimonial"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></div><p>“With live tracking and geo fencing, I know exactly where my site visit team is. Check-ins and attendance are accurate, with no more guesswork.”</p><footer><img class="person-avatar" src="assets/customers/vikram.svg" width="44" height="44" alt="" loading="lazy" /><span><strong>Vikram K.</strong><small>Founder, Real Estate Brokerage</small></span></footer><span class="testimonial-tag"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg> Live Tracking</span></article>
+                <article class="testimonial"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></div><p>“Call recordings, lead scoring and live reports show us which agents and campaigns actually deliver. Our Facebook and Google Ads conversion data now feeds back properly.”</p><footer><img class="person-avatar" src="assets/customers/neha-t.svg" width="44" height="44" alt="" loading="lazy" /><span><strong>Neha T.</strong><small>Marketing Head, Channel Partner</small></span></footer><span class="testimonial-tag"><svg class="icon" aria-hidden="true"><use href="#i-bot"/></svg> AI Reporting</span></article>
+                <!-- SAMPLE COPY: replace the next four testimonials with real customer quotes before going live. -->
+                <article class="testimonial"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></div><p>“WhatsApp templates keep our follow-ups consistent. Reminders tell the team who to speak to next, so no enquiry goes cold.”</p><footer><img class="person-avatar" src="assets/customers/karan.svg" width="44" height="44" alt="" loading="lazy" /><span><strong>Karan B.</strong><small>Sales Manager, Property Consultancy</small></span></footer><span class="testimonial-tag"><svg class="icon" aria-hidden="true"><use href="#i-message-circle"/></svg> Follow-up Reminders</span></article>
+                <article class="testimonial"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></div><p>“Enquiries from our micro sites and ad campaigns now land in one pipeline. Nobody has to copy leads between sheets any more.”</p><footer><img class="person-avatar" src="assets/customers/pooja.svg" width="44" height="44" alt="" loading="lazy" /><span><strong>Pooja R.</strong><small>Digital Marketing Lead, Developer</small></span></footer><span class="testimonial-tag"><svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg> Auto Capture</span></article>
+                <article class="testimonial"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></div><p>“Matching a buyer’s budget to our projects used to take a few calls. Now my team has suitable options ready in the first conversation.”</p><footer><img class="person-avatar" src="assets/customers/imran.svg" width="44" height="44" alt="" loading="lazy" /><span><strong>Imran A.</strong><small>Team Lead, Channel Partner</small></span></footer><span class="testimonial-tag"><svg class="icon" aria-hidden="true"><use href="#i-building-2"/></svg> Project Matching</span></article>
+                <article class="testimonial"><div class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></div><p>“My team works from the mobile app all day. Site visits, attendance and leave sit in one place, and I can check them from the web portal.”</p><footer><img class="person-avatar" src="assets/customers/sneha.svg" width="44" height="44" alt="" loading="lazy" /><span><strong>Sneha D.</strong><small>Operations Head, Real Estate Brokerage</small></span></footer><span class="testimonial-tag"><svg class="icon" aria-hidden="true"><use href="#i-smartphone"/></svg> Mobile App</span></article>
+              </div>
+            </div>
+            <div class="carousel-controls">
+              <button class="carousel-arrow carousel-prev" type="button" aria-label="Previous testimonial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+              <div class="carousel-dots"></div>
+              <button class="carousel-arrow carousel-next" type="button" aria-label="Next testimonial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+              <button class="carousel-arrow carousel-pause" type="button" aria-label="Pause testimonials"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-pause" d="M9 6v12M15 6v12"/><path class="icon-play" d="m9 6 9 6-9 6Z"/></svg></button>
+            </div>
           </div>
         </div>
       </section>
@@ -339,11 +360,11 @@
             <h2 id="contact-title">Ready to see IQ&nbsp;Setters in action?</h2>
             <p>Tell us about your team and we’ll set up a personalised demo.</p>
             <form id="demo-form" class="demo-form">
-              <label class="sr-only" for="name">Your name</label><input id="name" name="name" autocomplete="name" placeholder="Your name" required />
-              <label class="sr-only" for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Phone number" required />
-              <label class="sr-only" for="email">Work email</label><input id="email" name="email" type="email" spellcheck="false" autocomplete="email" placeholder="Work email" required />
-              <label class="sr-only" for="company">Company name</label><input id="company" name="company" autocomplete="organization" placeholder="Company name" required />
-              <label class="sr-only" for="team-size">Team size</label><select id="team-size" name="team-size" required><option value="" selected disabled>Team size</option><option>1–10</option><option>11–25</option><option>26–50</option><option>51+</option></select>
+              <div class="field"><label class="sr-only" for="name">Your name</label><input id="name" maxlength="60" name="name" autocomplete="name" placeholder="Your name" required /></div>
+              <div class="field"><label class="sr-only" for="phone">Phone number</label><input id="phone" maxlength="18" name="phone" type="tel" autocomplete="tel" placeholder="Phone number" required /></div>
+              <div class="field"><label class="sr-only" for="email">Work email</label><input id="email" maxlength="120" name="email" type="email" spellcheck="false" autocomplete="email" placeholder="Work email" required /></div>
+              <div class="field"><label class="sr-only" for="company">Company name</label><input id="company" maxlength="80" name="company" autocomplete="organization" placeholder="Company name" required /></div>
+              <div class="field"><label class="sr-only" for="team-size">Team size</label><select id="team-size" name="team-size" required><option value="" selected disabled>Team size</option><option>1–10</option><option>11–25</option><option>26–50</option><option>51+</option></select></div>
               <button class="button button-light" type="submit">Request My Demo <svg class="button-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5"/></svg></button>
               <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
             </form>
@@ -363,5 +384,12 @@
         <div class="footer-bottom"><span>© 2026 IQ Setters. All rights reserved.</span><span>Real estate CRM &amp; lead management</span></div>
       </div>
     </footer>
+
+    <!-- Demo popup: opens 5 seconds after load. script.js copies the contact form into it, so edit the fields in one place. -->
+    <dialog class="demo-popup" id="demo-popup" closedby="none" data-lenis-prevent aria-labelledby="popup-title">
+      <button class="popup-close" type="button" aria-label="Close popup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <h2 id="popup-title" tabindex="-1" autofocus>Book your IQ&nbsp;Setters demo</h2>
+      <p>Tell us about your team and we’ll set up a personalised demo.</p>
+    </dialog>
   </body>
 </html>
